@@ -10,12 +10,14 @@ def record_rep(counter: int,
                checks: RepChecks,
                max_lean: float,
                min_knee: float,
-               min_ratio: float) -> RepResult:
+               min_ratio: float,
+               squat_depth: float) -> RepResult:
     """
     Формирует итоговый объект результата для одного приседания.
+    Принимает и учитывает целевую глубину приседа.
     """
-    # 1. Получаем финальную оценку качества (GOOD/WARNING/BAD)
-    quality = score_rep(checks, min_ratio)
+    # 1. Получаем финальную оценку качества (GOOD/WARNING/BAD) на основе реального угла и порога глубины
+    quality = score_rep(checks, min_knee, squat_depth)
 
     # 2. Собираем уникальные сообщения об ошибках
     issues = list(dict.fromkeys(checks.messages))

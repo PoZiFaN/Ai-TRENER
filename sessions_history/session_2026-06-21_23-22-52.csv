@@ -1,0 +1,13 @@
+Rep,Quality,Max Lean,Min Knee,Issues
+1,GOOD,21,74,
+2,GOOD,28,75,
+3,GOOD,26,81,
+4,GOOD,29,85,
+5,GOOD,28,86,
+6,GOOD,28,84,
+7,GOOD,30,87,
+8,WARNING,33,85,ДЕРЖИ СПИНУ ПРЯМО
+9,GOOD,27,79,
+10,GOOD,23,84,
+
+TOTAL,10,GOOD,9

@@ -20,7 +20,10 @@ ORIENTATION_FRONTAL = "frontal"  # Спереди (0°)
 # Основные настройки упражнения
 SQUAT_DEPTH, RESET_ANGLE   = 110, 160
 WARN_OFFSET, BAD_OFFSET    = 30, 45
-CALIBRATION_FRAMES         = int(TARGET_FPS * 2.0)  # 30 кадров (2 секунды)
+
+# Калибровка увеличена до 7.0 секунд (105 кадров при 15 FPS)
+# Это дает спортсмену достаточно времени, чтобы занять исходное положение и зафиксировать стойку.
+CALIBRATION_FRAMES         = int(TARGET_FPS * 7.0)  
 DEBOUNCE_FRAMES            = 2  # Уменьшено из-за низкого FPS
 ERROR_DEBOUNCE_FRAMES      = 2  # Базовый антидребезг
 
@@ -34,8 +37,9 @@ WARN_OFFSET_MIN, WARN_OFFSET_MAX = 10,  60
 BAD_OFFSET_MIN,  BAD_OFFSET_MAX  = 20,  80
 
 # Пороги для колена (в долях от длины голени)
-KNEE_TOE_RATIO_WARN = 0.60
-KNEE_TOE_RATIO_BAD  = 0.90
+# Скорректированы в сторону увеличения для предотвращения ложноположительных срабатываний при правильной глубокой технике
+KNEE_TOE_RATIO_WARN = 0.65
+KNEE_TOE_RATIO_BAD  = 0.80
 
 # Тайминги скорости (адаптированы под TARGET_FPS = 15)
 MIN_DESCENT_FRAMES  = 10   # Минимум ~0.66 сек на спуск

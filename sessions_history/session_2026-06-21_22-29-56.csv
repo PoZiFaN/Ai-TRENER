@@ -1,0 +1,8 @@
+Rep,Quality,Max Lean,Min Knee,Issues
+1,WARNING,26,65,ПРИСЕДАЙ ЧУТЬ ГЛУБЖЕ
+2,WARNING,30,61,ПРИСЕДАЙ ЧУТЬ ГЛУБЖЕ
+3,GOOD,26,61,
+4,GOOD,28,57,
+5,GOOD,29,58,
+
+TOTAL,5,GOOD,3

@@ -25,15 +25,27 @@ def check_knee_over_toe(points: dict) -> tuple[str, str]:
     """
     Колено не должно уходить слишком далеко вперёд носка.
     Использует длину голени (shin) в качестве биомеханического калибратора,
-    а также учитывает анатомическое направление взгляда пользователя.
+    а также учитывает анатомическое направление взгляда пользователя и пропорции бедра к голени.
     """
     knee_x, knee_y = points['knee']
     ankle_x, ankle_y = points['ankle']
-    hip_x, _ = points['hip']
+    hip_x, hip_y = points['hip']
 
     # Вычисляем реальную длину голени в пикселях
     shin_length = math.hypot(knee_x - ankle_x, knee_y - ankle_y)
     shin_length = max(shin_length, 10.0)
+
+    # Вычисляем реальную длину бедра в пикселях
+    thigh_length = math.hypot(knee_x - hip_x, knee_y - hip_y)
+    thigh_length = max(thigh_length, 10.0)
+
+    # Соотношение длины бедра к длине голени
+    # У людей высокого роста с длинным бедром этот коэффициент будет значительно выше 1.0
+    femur_shin_ratio = thigh_length / shin_length
+
+    # Масштабирующий антропометрический коэффициент (минимум 1.0)
+    # Позволяет пропорционально сдвигать лимиты выноса коленей для длинноногих спортсменов
+    anthropometric_scale = max(1.0, femur_shin_ratio)
 
     # Вычисляем анатомическое направление взгляда: 1, если лицом вправо, -1 если влево
     facing_dir = 1.0 if knee_x >= hip_x else -1.0
@@ -41,12 +53,13 @@ def check_knee_over_toe(points: dict) -> tuple[str, str]:
     # Насколько колено ушло вперед лодыжки с учетом направления
     overshoot = (knee_x - ankle_x) * facing_dir / shin_length
 
-    # Отрегулированные биомеханические пороги (сбалансированные):
-    # 0.48 — колено начинает выходить за физиологический предел для компенсации длины бедра (Warning)
-    # 0.58 — критический завал веса на носки (Bad)
-    if overshoot > 0.58:
+    # Адаптивные пороги выноса колена с учетом индивидуального строения тела
+    effective_bad = config.KNEE_TOE_RATIO_BAD * anthropometric_scale
+    effective_warn = config.KNEE_TOE_RATIO_WARN * anthropometric_scale
+
+    if overshoot > effective_bad:
         return "КОЛЕНО СЛИШКОМ ВПЕРЁД!", "BAD"
-    if overshoot > 0.48:
+    if overshoot > effective_warn:
         return "СЛЕДИ ЗА КОЛЕНОМ", "WARNING"
     return "", ""
 

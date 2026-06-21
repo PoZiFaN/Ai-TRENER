@@ -1,0 +1,13 @@
+Rep,Quality,Max Lean,Min Knee,Issues
+1,GOOD,23,76,
+2,GOOD,24,86,
+3,GOOD,29,78,
+4,GOOD,30,80,
+5,WARNING,33,84,ДЕРЖИ СПИНУ ПРЯМО
+6,WARNING,32,86,ДЕРЖИ СПИНУ ПРЯМО|ДВОЙНОЕ ДВИЖЕНИЕ ПОЯСНИЦЕЙ!
+7,GOOD,28,75,
+8,GOOD,27,71,
+9,GOOD,25,81,
+10,GOOD,28,77,
+
+TOTAL,10,GOOD,8

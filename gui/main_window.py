@@ -76,12 +76,27 @@ class MainWindow(QWidget):
         orient_text = sb.combo_orient.currentText()
         camera_orientation = config.ORIENTATION_LATERAL if "Сбоку" in orient_text else config.ORIENTATION_FRONTAL
 
+        # Прямая перезапись глобальных параметров конфигурации перед запуском сессии
+        config.CALIBRATION_FRAMES = int(config.TARGET_FPS * sb.spin_calib_time.value())
+        config.SQUAT_DEPTH = sb.spin_depth.value()
+        config.RESET_ANGLE = sb.spin_reset.value()
+        config.WARN_OFFSET = sb.spin_warn.value()
+        config.BAD_OFFSET = sb.spin_bad.value()
+        
+        config.KNEE_TOE_RATIO_WARN = sb.double_spin_knee_warn.value()
+        config.KNEE_TOE_RATIO_BAD = sb.double_spin_knee_bad.value()
+        config.VALGUS_WARN_RATIO = sb.double_spin_valgus_warn.value()
+        config.VALGUS_BAD_RATIO = sb.double_spin_valgus_bad.value()
+        
+        config.ERROR_DEBOUNCE_FRAMES = sb.spin_debounce.value()
+        config.DEBOUNCE_FRAMES = sb.spin_fsm_debounce.value()
+
         self.worker.start_session(
             target,
-            squat_depth=sb.spin_depth.value(),
-            reset_angle=sb.spin_reset.value(),
-            warn_offset=sb.spin_warn.value(),
-            bad_offset=sb.spin_bad.value(),
+            squat_depth=config.SQUAT_DEPTH,
+            reset_angle=config.RESET_ANGLE,
+            warn_offset=config.WARN_OFFSET,
+            bad_offset=config.BAD_OFFSET,
             camera_orientation=camera_orientation
         )
         self.nav_controller.go_to_video()

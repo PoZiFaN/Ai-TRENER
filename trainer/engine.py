@@ -83,13 +83,14 @@ class SquatEngine:
         if event == "REP_DONE":
             state.counter += 1
 
-            # Записываем результат на основе накопленных за повторение ошибок
+            # Записываем результат на основе накопленных за повторение ошибок и динамических настроек глубины
             rep = record_rep(
                 state.counter,
                 self._tracker.checks,
                 self._tracker.max_lean,
                 self._tracker.min_knee,
-                self._tracker.min_ratio
+                self._tracker.min_ratio,
+                state.squat_depth
             )
             state.rep_history.append(rep)
             self._sound.play("GOOD" if rep.quality == "GOOD" else "BAD")

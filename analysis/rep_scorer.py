@@ -30,15 +30,17 @@ class RepChecks:
         return "GOOD"
 
 
-def score_rep(checks: RepChecks, min_ratio: float) -> Literal["GOOD", "WARNING", "BAD"]:
+def score_rep(checks: RepChecks, min_knee_angle: float, squat_depth: float) -> Literal["GOOD", "WARNING", "BAD"]:
     """
     Финальная оценка качества повторения.
+    Использует геометрически точный угол колена, сопоставленный с установленной глубиной.
+    Это делает оценку инвариантной к антропометрии тела (длинные бедра, рост).
     """
-    # Проверка глубины по соотношению координат таза/колена
-    if min_ratio > 0.25:
+    # Если минимальный угол колена больше целевой глубины, то это недосед
+    if min_knee_angle > squat_depth + 15:
         checks.add_issue("НЕДОСЕД (ПОЛУПРИСЕД)", "WARNING")
         checks.other_severities.append("WARNING")
-    elif min_ratio > 0.10:
+    elif min_knee_angle > squat_depth:
         checks.add_issue("ПРИСЕДАЙ ЧУТЬ ГЛУБЖЕ", "WARNING")
         checks.other_severities.append("WARNING")
 
